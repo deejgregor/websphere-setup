@@ -1,3 +1,25 @@
+## Testing for feature-pmi-subcollections feature
+
+Bring everything up:
+
+```
+docker compose up
+```
+
+You'll see `Ok` from the curl container once everything is up.
+
+In another window, watch for new metrics:
+
+```
+docker exec -it websphere-setup-websphere-1 tail -f /opt/IBM/WebSphere/AppServer/profiles/AppSrv01/logs/server1/native_stderr.log | grep 'websphere.jdbc_provider.use_time.total_ms:.*subcollection:default/ds'
+```
+
+Within about two minutes, you should see logs like this:
+
+```
+[dd.trace 2025-11-12 02:12:14:048 +0000] [dd-jmx-collector] INFO datadog.communication.monitor.LoggingStatsDClient - websphere.jdbc_provider.use_time.total_ms:3|c|#subcollection:default/ds,instance:dd-java-agent for websphere,jmx_domain:WebSphere,dd.internal.jmx_check_name:jmxfetch-websphere-config,node:DefaultNode01,process:server1,Server:server1,J2EEServer:server1,mbeanIdentifier:cells/DefaultCell01/nodes/DefaultNode01/servers/server1/resources.xml#JDBCProvider_1762912381235,j2eeType:JDBCResource,name:Oracle JDBC Driver (XA),type:JDBCProvider,cell:DefaultCell01,version:9.0.5.24,platform:dynamicproxy,spec:1.0,runtime-id:9314ec31-8e12-4392-b193-c573950e3dbe,service:com.ibm.wsspi.bootstrap.WSPreLauncher
+```
+
 ## Websphere Setup
 Docker Compose that runs and configures a [Webpshere Traditional](https://github.com/WASdev/ci.docker.websphere-traditional) server along with an [Oracle XE](https://github.com/gvenzl/oci-oracle-xe) database. This project aims to provide a skeleton to easily configure and test applications on Webpshere.
 

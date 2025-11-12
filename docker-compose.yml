@@ -1,7 +1,6 @@
-version: "3.9"
-
 services:
   websphere:
+    platform: linux/amd64
     build: .
     ports:
       - "9043:9043"
@@ -23,6 +22,12 @@ services:
     volumes:
       - db_data:/opt/oracle/oradata
       - ./mount/sql:/container-entrypoint-initdb.d
+  curl:
+    image: curlimages/curl:latest
+    command: sh -c "while sleep 10; do curl -sSf -k https://websphere:9443/probe; done"
+    depends_on:
+      - websphere
+    stop_grace_period: 1s
 
 volumes:
   db_data: {}

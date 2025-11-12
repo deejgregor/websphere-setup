@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+jar=/work/jmxterm-1.0.4-uber.jar
+class=org.cyclopsgroup.jmxterm.boot.CliMain
+
+exec /opt/IBM/WebSphere/AppServer/java/8.0/bin/java \
+    -Dcom.ibm.CORBA.ConfigURL=file:/opt/IBM/WebSphere/AppServer/profiles/AppSrv01/properties/sas.client.props \
+    -Dcom.ibm.SSL.ConfigURL=file:/opt/IBM/WebSphere/AppServer/profiles/AppSrv01/properties/ssl.client.props \
+    -cp $jar:/opt/IBM/WebSphere/AppServer/runtimes/com.ibm.ws.admin.client_9.0.jar:/opt/IBM/WebSphere/AppServer/runtimes/com.ibm.ws.ejb.thinclient_9.0.jar:/opt/IBM/WebSphere/AppServer/runtimes/com.ibm.ws.orb_9.0.jar:/opt/IBM/WebSphere/AppServer/lib/webadmin/management.jar:/opt/IBM/WebSphere/AppServer/java/8.0/jre/lib/ibmcfw.jar:/opt/IBM/WebSphere/AppServer/java/8.0/jre/lib/ibmorb.jar:/opt/IBM/WebSphere/AppServer/java/8.0/jre/lib/ibmorbapi.jar \
+    $class "$@"
